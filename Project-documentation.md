@@ -1,7 +1,21 @@
-## Project documentation
-
-## Опис модуля
-Програма, яка реалізовує вирішення судоку міститься у файлі _board.py_.
+## elements.py
+This module contains implementations of logic elements. The following classes were implemented:
+- Connnection 
+- Constant
+- Variable
+- AndGate
+- OrGate
+- NotGate
+- XorGate
+- NandGate
+- NorGate
+- Multiplexer
+- Encoder
+- Decoder
+- FullAdder
+- AdderSubtractor
+- RightShifter
+- SRFlipFlop
 
 У цьому файлі створений клас Board, який реалізовує ігрове поле і має наступні методи та атрибути:
 ### атрибути:
