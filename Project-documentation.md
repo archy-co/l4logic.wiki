@@ -1,14 +1,27 @@
-Connection
-Represents the connection between the output of some element and the input of
-    another element.
-    Attributes
-    ----------
-    source: BasicElement
-        the logic element from which binary output is taken
-    output_label: str
-        the name of the output of the source element (it can have several outputs)
-    destination: BasicElement
-        the logic element, to which the signal is passed
-    input_label: str
-        the name of the input of the destination element (it can have several inputs)
-    """
+## Project documentation
+
+## Опис модуля
+Програма, яка реалізовує вирішення судоку міститься у файлі _board.py_.
+
+У цьому файлі створений клас Board, який реалізовує ігрове поле і має наступні методи та атрибути:
+### атрибути:
+* `board: List(list)` - репрезентує ігрове поле 9×9
+### методи:
+* `__init__(self, board)` - створює поле
+* `__str__(self)` - повертає текстове представлення поля
+* `check_rows(self, board)` - перевіряє, чи всі рядки дошки заповнені відповідно до правил, та чи не містять пустих клітинок (допоміжний метод для методу `check_board`)
+* `check_colums(self)` - перевіряє, чи всі стовпці заповнені відповідно до правил, та чи не містять пустих клітинок (допоміжний метод для методу `check_board`)
+* `check_subgrids(self)` - перевіряє, чи всі квадратики 3×3 заповнені відповідно до правил, та чи не містять пустих клітинок (допоміжний метод для методу `check_board`)
+* `check_board(self)` - перевіряє, чи поле є розв'язаним судоку
+* `get_cell(self)` - повертає координати першої порожньої клітинки
+* `filter_values(self, values, used)` - допоміжний метод для методів `filter_row`, `filter_column`, `filter_subgrid`
+* `filter_row(self, row)` - повертає множину допустимих цифр для клітинки з даного рядка (допоміжний метод для методу `available_options`)
+* `filter_column(self, column)` - повертає множину допустимих цифр для клітинки з даного стовпця (допоміжний метод для методу `available_options`)
+* `filter_subgrid(self, row, column)` - повертає множину допустимих цифр для клітинки з даного квадратика 3×3 (допоміжний метод для методу `available_options`)
+* `available_options(self, row, column)` - повертає список цифр, які можуть бути в даній клітинці
+* `backtracking(self)` - рекурсивний метод, який шукає розв'язок судоку за допомогою алгоритму бектрекінгу (описаний нижче)
+## Опис алгоритму бектрекігу
+1) перевіряємо чи поле є розв'язаним судоку, якщо так, то повертаємо його і виходимо з рекурсії
+2) якщо поле не є завершеним, то шукаємо першу порожню клітинку та всі цифри, які можна написати на її місці
+3) по черзі записуємо в цю клітинку кожний з можливих варіантів, при цьому щоразу викликаючи цю ж функцію, але для нової дошки
+4) якщо список порожній, вертаємось до попереднього стану, функція повертає None
