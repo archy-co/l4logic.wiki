@@ -61,8 +61,38 @@ The following guide provides the introduction into how to use the program:
 
 
 ==Implementation==
+We implemented the logic of each type of element in its class. The following classes, that represent types of elements, where implemented:
+* Constant
+* Variable
+* AndGate
+* OrGate
+* NotGate
+* XorGate
+* NandGate
+* NorGate
+* Multiplexer
+* Encoder
+* Decoder
+* FullAdder
+* AdderSubtractor
+* RightShifter
+* SRFlipFlop
 
+The overall simulation of scheme is implemented in the class Scheme in scheme.py. It provides:
+* the storage and access to all the elements of the circuit.
+* the validation of the scheme.
+* creating new elements and connections
+* deleting existing ones.
+* calculating the output signal of each element in it.
+
+The visual part of the program is implemented in class Visualizer in visualize.py.
+We use non-standard Python library schemdraw, which provides us with the tools for visualizing circuits.
+
+The input_module.py provides the text-based user interface. The module contains tools for interpreting the commands entered by the user and executes the appropriate code.
+
+
+The main.py is the main file of the project program. It makes use of the scheme.py, visualize.py and input_module.py modules and provides the UI. The GUI is implemened in main.py using tkinter.
 
 ==Further development==
 
-Now we are working on the version that enables the user to create loops in the scheme. New version will give user the ability to work with <b>sequential</b> circuits.
+Now we are working on the version that enables the user to create loops. New version will give user the ability to work with <b>sequential</b> circuits, in contrast to <b>combinational</b> circuits that are available now.
