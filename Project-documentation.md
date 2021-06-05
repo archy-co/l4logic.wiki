@@ -118,3 +118,31 @@ A class for multiplexer element.
 ##### Methods:
 * `number_select_lines(self)` - return _num_select_lines
 * `value(self)` - return output value of logic element
+
+## visualize.py
+This module visualizes the object of Scheme class.
+
+### Visualizer
+Visualize scheme elements with schemdraw library.
+
+#### Attributes:
+* `__init__(scheme: Scheme, default_label_size: float, max_width: int, max_height: int)`. Creates new instance of this class with specified attributes.
+* `get_tkinter_image(iterate_circuit: bool)`. Return tkinter image for current scheme state. iterate_circuit: specifies if to calculate output for image and iterate circuit.
+
+## main.py
+This module contains GUI realization and combines all other modules.
+
+### SchemeGUI
+Encapsulates tkinter widgets and events bound functions.
+
+#### Methods:
+* `__init__(master: tkinter.Tk)`. Creates new instance. `master` is main window of app.
+* `start_scheme()`. Starts updating of scheme state and its visualization.
+* `stop_scheme()`. Stop scheme updating.
+* `update_scheme()`. Update scheme once.
+* `redraw_scheme(iterate_circuit: bool)`. Redraw scheme visualization once. `iterate_circuit: bool` specifies if to run scheme.
+* `execute_scheme_command(command: str)`. Executes user command.
+* `execute_many_commands(commands: list)`. Executes list of commands.
+* `write_to_log(info: str)`. Writes `info` to log output field.
+* `load_from_file()`. Load commands from file path specified in user entry field.
+* `close_app()`. Close application.
