@@ -16,7 +16,48 @@ After the installation of the software is completed, the user is provided with t
 * simulate the constructed logic circuit:
 ** the result of the simulation (propagation of signal from inputs to outputs) is the numbers (0 or 1) appeared near the outputs of logical components after the simulation is run.
 
-==UI==
+==Guide==
+The following guide provides the introduction into how to use the program:
+# After the program is launched the following window pops up: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/program_after_launch.png" />
+# You can know some of the shortcuts and functions that the program provides by pressing by pressing the "Help" button: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/help_button.png" />
+# The most important thing is to learn how to enter and execute commands in the input field in the upper right corner of the screen. There are 5 types of commands provided:
+
+#; 'add' command
+#: a command for adding new logic elements.
+#:; General structure
+#:: <code> add *element_type* *id(name)* *cor1* *cor2* -*option_parameter* *value* </code>
+#:: Note that <code>-*option_parameter* *value*</code> is optional
+#:; Example
+#:: <code> add and my_and1 1 3 </code>
+
+#; 'del' command
+#: a command for deleting existing logic elements.
+#:; General structure
+#:: <code> del *id(name)* </code>
+#:; Example
+#:: <code> del my_and1 </code>
+
+
+#; 'switch' command
+#: a command for switching the value of variable source of signal (0 to 1 or 1 to 0)
+#:; General structure
+#:: <code> switch *id_of_variable_element* </code>
+#:; Example
+#:: <code> switch my_variable1 </code>
+
+#; '>' command
+#: a command for creating new connection between two elements
+#:; General structure
+#:: <code> *id1(name)* *output_label1* > *id2(name)* *input_label1* </code>
+#:; Example
+#:: <code> my_constant1 out > my_and1 in1 </code>
+
+#; '!>' command
+#: a command for deleting existing connections between two elements.
+#:; General structure
+#:: <code> *id1(name)* *output_label1* !> *id2(name)* *input_label1* </code>
+#:; Example
+#:: <code> my_constant1 out !> my_and1 in1 </code>
 
 
 ==Implementation==
