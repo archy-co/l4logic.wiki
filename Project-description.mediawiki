@@ -111,6 +111,11 @@ The input_module.py provides the text-based user interface. The module contains 
 
 The main.py is the main file of the project program. It makes use of the scheme.py, visualize.py and input_module.py modules and provides the UI. The GUI is implemened in main.py using tkinter.
 
+==Algorithm==
+To find the output values for some element, we recursively find the output values of the elements that are connected to the inputs.
+We consider the values of constant source of signal and variable source of signal to be known. We consider the signal of the inputs that are not connected to some elements to be 0.
+We do not allow user to create loops.
+
 ==Further development==
 
 Now we are working on the version that enables the user to create loops. New version will give user the ability to work with <b>sequential</b> circuits, in contrast to <b>combinational</b> circuits that are available now (though current implementation provides SR flip-flops and D flip-flops as separate elements).
