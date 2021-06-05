@@ -75,7 +75,7 @@ The following guide provides the introduction into how to use the program:
 Instead of typing command in input field and pressing <code>Enter</code>, you can run the commands from file. To do that:
 # Create a file with commands you want to run: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/maj_file.png" />
 # Type the path to the file with commands into the input field and press the Load button. The scheme described in the file will be built: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/maj_function_built.png" />
-
+# After loading the commands from file, you can continue using the program in usual mode.
 
 ==Implementation==
 We implemented the logic of each type of element in its class. The following classes, that represent types of elements, were implemented:
