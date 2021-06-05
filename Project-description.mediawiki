@@ -11,15 +11,18 @@ After the installation of the software is completed, the user is provided with t
 *** variable source of signal (1 or 0).
 *** some basic logic elements: AND, OR, NOT, XOR, NOR, NAND.
 *** some advanced logic elements: SR flip-flop, D flip-flop, multiplexer, encoder, decoder, shifter, full adder, adder/subtractor.
-** the process of creating the scheme involves operating user interface, namely entering the commands in the text field or loading them from the file and seeing both text and visual feedback from the program.
+** the process of creating the scheme involves operating user interface, namely typing the commands in the text field or loading them from the file and seeing both text and visual feedback from the program.
 ** currently, the user is not allowed to create loops.
 * simulate the constructed logic circuit:
 ** the result of the simulation (propagation of signal from inputs to outputs) is the numbers (0 or 1) appeared near the outputs of logical components after the simulation is run.
 
 ==Guide==
+
+===Main way of usage===
+
 The following guide provides the introduction into how to use the program:
 # After the program is launched the following window pops up: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/program_after_launch.png" />
-# You can know some of the shortcuts and functions that the program provides by pressing by pressing the "Help" button: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/help_button.png" />
+# You can know some of the shortcuts and functions that the program provides by pressing the "Help" button: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/help_button.png" />
 # The most important thing is to learn how to enter and execute commands in the input field in the upper right corner of the screen. There are 5 types of commands provided:
 
 #; 'add' command
@@ -59,9 +62,23 @@ The following guide provides the introduction into how to use the program:
 #:; Example
 #:: <code> my_constant1 out !> my_and1 in1 </code>
 
+# For example, let's type the following command to create a user-controlled source of signal: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/add_command.png" />
+# After we press <code>Enter</code>, the typed command will be executed and we'll see that the variable source of signal is added: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/on_enter.png" />
+# Now, let's add an AND gate: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/and_created.png" />
+# To connect the output of the user-controlled source of signal to one of the inputs of AND gate, we type <code>v1 out > and1 in2</code> and press <code>Enter</code>: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/v1_and1_connected.png" />
+
+# As "Help" tells us, we can start the simulation. If we press <code>Ctrl+S</code>, the simulation will be run and we will see the calculated values of the outputs on the scheme: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/ctrl_s_pressed.png" />.
+# Note that the label "Working" appeared in the bottom of the window. That means that the simulation runs continuously and the image is updated continuously. To stop the simulation, press <code>Ctrl+T</code>.
+
+
+===Alternative way of usage===
+Instead of typing command in input field and pressing <code>Enter</code>, you can run the commands from file. To do that:
+# Create a file with commands you want to run: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/maj_file.png" />
+# Type the path to the file with commands into the input field and press the Load button. The scheme described in the file will be built: <img src="https://raw.githubusercontent.com/archy-co/l4logic/main/images/maj_function_built.png" />
+
 
 ==Implementation==
-We implemented the logic of each type of element in its class. The following classes, that represent types of elements, where implemented:
+We implemented the logic of each type of element in its class. The following classes, that represent types of elements, were implemented:
 * Constant
 * Variable
 * AndGate
@@ -76,9 +93,10 @@ We implemented the logic of each type of element in its class. The following cla
 * FullAdder
 * AdderSubtractor
 * RightShifter
-* SRFlipFlop
+* GatedSRFlipFlop
+* GatedDFlipFlop
 
-The overall simulation of scheme is implemented in the class Scheme in scheme.py. It provides:
+The overall simulation of the scheme is implemented in the class Scheme in scheme.py. It provides:
 * the storage and access to all the elements of the circuit.
 * the validation of the scheme.
 * creating new elements and connections
@@ -95,4 +113,4 @@ The main.py is the main file of the project program. It makes use of the scheme.
 
 ==Further development==
 
-Now we are working on the version that enables the user to create loops. New version will give user the ability to work with <b>sequential</b> circuits, in contrast to <b>combinational</b> circuits that are available now.
+Now we are working on the version that enables the user to create loops. New version will give user the ability to work with <b>sequential</b> circuits, in contrast to <b>combinational</b> circuits that are available now (though current implementation provides SR flip-flops and D flip-flops as separate elements).
