@@ -18,7 +18,7 @@ The logic element:
 - each output can be associated with any number of connections (see class Connection).
 ##### Attributes:
 * `value: dict` - a dictionary (each key is a name of the output of the logic element, each value is a boolean) that represents the output of the logic element.
-* `position: tuple` - Cell that element posses on separated square. First cell has position (1, 1)
+* `position: tuple` - cell that element posses on separated square. First cell has position (1, 1)
 * `_outs: dict` - outputs of the element
 * `_ins: dict` - inputs of the element
 * `_element_type: str` - string representation of the logic element
@@ -37,7 +37,7 @@ An abstract class for basic logic gates (such as AND, OR, XOR, NAND, NOR).
     This class provides multi-input variants of the elements mentioned above.
 ##### Attributes:
 * `value: dict` - a dictionary (each key is a name of the output of the logic element, each value is a boolean) that represents the output of the logic element.
-* `position: tuple` - Cell that element posses on separated square. First cell has position (1, 1)
+* `position: tuple` - cell that element posses on separated square. First cell has position (1, 1)
 * `_outs: dict` - outputs of the element
 * `_ins: dict` - inputs of the element
 * `_element_type: str` - string representation of the logic element
@@ -85,8 +85,6 @@ NOR logic gate with multiple inputs and one output.
 ### NotGate(BasicElement)
 NOT logic gate with one input and one output.
 ##### Attributes:
-* `_outs: dict` - outputs of the element
-* `_ins: dict` - inputs of the element
 * `_element_type: str = NOT` - string representation of the logic element
 ##### Methods:
 * `value(self)` - return output value of logic element
@@ -112,11 +110,197 @@ Variable source of signal.
 A class for multiplexer element.
     A multiplexer has n select lines and 2**n input lines. The select lines decide signal from
     which input line to send to the output.
+- input:
+    - sel1
+    - sel2
+    - ...
+    - sel{num_select_lines}
+    - in1
+    - in2
+    - ...
+    - in{2**num_select_lines}
+- output:
+    - out
 ##### Attributes:
-* `_num_select_lines: int` - 
+* `_num_select_lines: int` - ...
 * `_element_type: MULTIPLEXER` - string representation of the logic element
 ##### Methods:
+* `_get_number_of_selected_line(self)` - count number of select lines
 * `number_select_lines(self)` - return _num_select_lines
+* `value(self)` - return output value of logic element
+
+### Encoder(BasicElement)
+A class for encoder element.
+    An encoder knows the number of the high input line, and outputs this number represented by n output lines.
+    If several input lines are high, this implementation of encoder takes into account the first one that is high.
+    If none of input lines are high, then the all the output lines are low.
+    The interface of the encoder element is the following:
+- input:
+    - input line 1
+    - input line 2
+    - ...
+    - input line {2**num_output_lines}
+- output:
+    - output line 1
+    - output line 2
+    - ...
+    - output line {num_output_lines}
+##### Attributes:
+* `_num_output_lines: int` - ...
+* `_element_type: ENCODER` - string representation of the logic element
+##### Methods:
+* `_input_lines_to_number(self)` - ...
+* `value(self)` - return output value of logic element
+* `number_output_lines(self)` - ...
+
+### Decoder(BasicElement)
+A class for decoder element.
+    A decoder reads the number represented by n input lines and based on that turns on
+    one of 2**n output lines.
+    The interface of the encoder element is the following: 
+- input:
+    - input line 1
+    - input line 2
+    - ...
+    - input line {num_input_lines}
+- output:
+    - output line 1
+    - output line 2
+    - ...
+    - output line {2**num_input_lines}
+##### Attributes:
+* `_num_input_lines: int` - ...
+* `_element_type: DECODER` - string representation of the logic element
+##### Methods:
+* `_input_lines_to_number(self)` - ...
+* `number_input_lines(self)` - ...
+* `value(self)` - return output value of logic element
+
+### FullAdder(BasicElement)
+A class for full adder element.
+    A full adder element calculates the sum of three bits (2 summands and 1 carry) and outputs the
+    sum and the resulting carry.
+    The interface of the full adder element is the following:
+- input:
+    - A
+    - B
+    - Cin
+- output:
+    - S
+    - Cout
+##### Attributes:
+* `_element_type: FULLADDER` - string representation of the logic element
+##### Methods:
+* `value(self)` - return output value of logic element
+
+### AdderSubtractor(BasicElement)
+A class for adder-subtractor element.
+    An adder-subtractor element calculates the sum or the difference (based on the state of 'sub')
+    of two n-digit numbers.
+    The interface of an adder-subtractor element is the following:
+- input:
+    - A0
+    - A1
+    - ...
+    - A{num_bits-1}
+    - B0
+    - B1
+    - ...
+    - B{num_bits-1}
+    - sub
+- output:
+    - S0
+    - S1
+    - ...
+    - S{num_bits-1}
+    - Cout
+##### Attributes:
+* `_num_bits: int` - 
+* `_element_type: ADDERSUBTRACTOR` - string representation of the logic element
+##### Methods:
+* `_get_number(self, base, invert=False)` - ...
+* `number_bits(self)` - return number of bits
+* `value(self)` - return output value of logic element
+
+### RightShifter(BasicElement)
+A class for right shifter element.
+    A right shifter element shifts bits by some number of bits that depends on which shift line is high.
+    In cases when several or zero shift lines are high, the element behaves according to the scheme it implements.
+    The following scheme is implemented in this class: images/schemes/right_shifter.png
+    Note that it is reasonable to use this element with a decoder.
+    The interface of a right shifter element is the following:
+- input:
+    - in0
+    - in1
+    - ...
+    - in{num_bits-1}
+    - shift_line0
+    - shift_line1
+    - ...
+    - shift_line{num_bits-1}
+- output:
+    - out0
+    - out1
+    - ...
+    - out{num_bits-1}
+##### Attributes:
+* `_num_bits: int` - 
+* `_element_type: SHIFTER` - string representation of the logic element
+##### Methods:
+* `_read_input(self, base: str)` - read input
+* `number_bits(self)` - return number of bits
+* `value(self)` - return output value of logic element
+
+### GatedSRFlipFlop(BasicElement)
+A class for Gated SR (set - reset) flip-flop element.
+    A Gated SR flip-flop can store a single bit.
+    It can be either turned on or turned off.
+    If it's turned on then it acts like regular SR latch
+    It it's turned off then is doesn't react to any change of R and S and return saved output state
+    The truth table of this element is the following:
+- E = 1
+    - S = 0, R = 0 -> Q (initial or previous state)
+    - S = 1, R = 0 -> 1
+    - S = 0, R = 1 -> 0
+    - S = 1, R = 1 -> Forbidden SR latch state
+- E = 0
+    Return Q regardless of S and R states
+- input:
+    - S
+    - R
+    - E
+- output:
+    - Q
+##### Attributes:
+* `enable_state: bool = True` - if True, flip flop reacts to input signal. Otherwise, it doesn't change its output value
+* `_q: bool = False` - output value
+* `_element_type: SR_FLIPFLOP` - string representation of the logic element
+##### Methods:
+* `_logic(self, base: str)` - calculate and return value of logic AND element
+* `switch_enable_state(self)` - switch enable_state to the opposite value
+* `value(self)` - return output value of logic element
+
+### GatedDFlipFlop(BasicElement)
+A class for gated D (data) flip-flop element.
+    A gated D flip-flop can store a single bit.
+    It behaves exactly as gated SR flip flop but has 2 inputs instead of 3 and it always behaves predictably
+    The truth table of this element is the following:
+- E = 1
+    - D = Q -> Q
+- E = 0
+    - Return Q regardless of D state
+- input:
+    D
+    E
+- output:
+    Q
+##### Attributes:
+* `enable_state: bool = True` - if True, flip flop reacts to input signal. Otherwise, it doesn't change its output value
+* `_q: bool = False` - output value
+* `_element_type: SR_FLIPFLOP` - string representation of the logic element
+##### Methods:
+* `_logic(self, base: str)` - calculate and return value of logic AND element
+* `switch_enable_state(self)` - switch enable_state to the opposite value
 * `value(self)` - return output value of logic element
 
 ## visualize.py
@@ -148,31 +332,7 @@ Encapsulates tkinter widgets and events bound functions.
 * `close_app()`. Close application.
 
 ## scheme.py
-In this module class `Scheme` and related exceptions are implemented. Class `Scheme` is container for elements, which are placed there
-
-#### Exceptions
-* `CycleNotAccepted`. 
-    This exception is raised in Scheme add\_connection method if currently
-    added connection created cycle
-* `IdIsAlreadyTakenError`.
-    This exception is raised in Scheme add\_element method if the id argument
-    for this method is already taken by another element in the scheme
-* `NoSuchIdError`.
-    This exception is raised when scheme element is being accessed with non-existent id
-* `NoSuchOutputLabelError`.
-    Indicates that element does not have specified output label
-* `NoSuchInputLabelError`.
-    Indicates that element does not have specified input label
-* `InputIsTakenError`.
-    This exception is raised in Scheme \_validate\_connection method when user tries
-    to connect new element to already taken input of the existing element.
-    This is not fatal Error, but user may have option to be informed about this
-    occasion and may have an opporunity to tackle it.
-    Also this exception can be handled without user interference, ignoring this
-    exception it in main module
-* `WrongElementTypeError`.
-    This exception is raised when specified element type represented by str does not
-    match any class, so it can not be created
+Implements Scheme class and related exceptions
 
 ### Scheme
 
@@ -218,3 +378,4 @@ In this module class `Scheme` and related exceptions are implemented. Class `Sch
     Returns string representation of scheme's state
 * `clear()`.
     Deletes all connections between elements in scheme and then the elements themselves
+
