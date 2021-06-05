@@ -1,7 +1,7 @@
 ==L4Logic==
 
 This project provides a means of creating logic circuits. With L4Logic you can construct logic circuits, as well as run (simulate) them.
-The main version which is intended to be used can be found in the default branch - main. To install and use it on your system, see the instructions in README.md.
+The main version which is intended to be used can be found in the default branch - main. To install it on your system, see the instructions in README.md.
 
 ==Functionality==
 After the installation of the software is completed, the user is provided with the following functionality:
