@@ -1,0 +1,27 @@
+==L4Logic==
+
+This project provides a means of creating logic circuits. With L4Logic you can construct logic circuits, as well as run (simulate) them.
+The main version which is intended to be used can be found in the default branch - main. To install and use it on your system, see the instructions in README.md.
+
+==Functionality==
+After the installation of the software is completed, the user is provided with the following functionality:
+* create logic circuits
+** in particular, the following logic elements are available:
+*** constant source of signal (1 or 0).
+*** variable source of signal (1 or 0).
+*** some basic logic elements: AND, OR, NOT, XOR, NOR, NAND.
+*** some advanced logic elements: SR flip-flop, D flip-flop, multiplexer, encoder, decoder, shifter, full adder, adder/subtractor.
+** the process of creating the scheme involves operating user interface, namely entering the commands in the text field or loading them from the file and seeing both text and visual feedback from the program.
+** currently, the user is not allowed to create loops.
+* simulate the constructed logic circuit:
+** the result of the simulation (propagation of signal from inputs to outputs) is the numbers (0 or 1) appeared near the outputs of logical components after the simulation is run.
+
+==UI==
+
+
+==Implementation==
+
+
+==Further development==
+
+Now we are working on the version that enables the user to create loops in the scheme. New version will give user the ability to work with <b>sequential</b> circuits.
