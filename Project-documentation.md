@@ -177,42 +177,44 @@ In this module class `Scheme` and related exceptions are implemented. Class `Sch
 ### Scheme
 
 #### Attributes
-* `_elements`. Dictionary of elements, where key -- element id, value -- object of type BasicElement
+* `_elements: dict`. Dictionary of elements, where key -- element id, value -- object of type BasicElement
 
 #### Methods
-* `add_element`.
+* `add_element(element_type: str, element_id: str, position: Tuple[int, int], **kwargs)`.
     Validates element_id and element_type, then if they are valid,
     adds new element to the scheme at specified position
-* `_validate_id`.
+* `_validate_id(id_: str)`.
     Checks if the <id> is already assigned to an element in `self._elements` (there is
     an element with such id as key in the `self._elements` dictionary).
     Return:  True if id is available
              False if id is already taken
-* `add_connection`.
+* `add_connection(source_id, output_label, destination_id, input_label)`.
     Add connection from `output_label` output of element with id `source_id`
     to `input_label` input of element with id `destination_id` if validation
     is successful
     If there is no such **output label** / **input label**, corresponding Exception
     will be raised
-* `_validate_connection`.
+* `_validate_connection(connection: elements.Connection) -> bool`.
     Validates connection between two elements: whether destination inputs are
     not taken
-* `__getitem__`.
+* `__getitem__(key: str)`.
     Implements square brackets operator to access element from _elements with
     id specified in square brackets
-* `delete_element`.
+* `delete_element(element_id: str)`.
     Deletes element from scheme with all conections. Corresponding connections
     of connected elements are set to None
-* `delete_connection`.
+* `delete_connection(source_id: str, output_label: str, destination_id: str, input_label: str)`.
     Deletes connection between elements by deliting source output and destination
     input
-* `run`.
+* `run()`.
     Runs scheme and returns dictionary of outputs
-* `__iter__`.
+* `__iter__()`.
     Returns iterator of **_elements** dictionary values
-* `_reset`.
+* `_reset()`.
    Set output value of each element in scheme to default
-* `__str__`.
+* `move(element_id, new_position)`.
+    Moves element with element_id to new_position
+* `__str__()`.
     Returns string representation of scheme's state
-* `clear`.
+* `clear()`.
     Deletes all connections between elements in scheme and then the elements themselves
